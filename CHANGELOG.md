@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Removed
+- removed the remaining bugfixes, which are part of the BugFix mod now. This mod no longer conflicts with the BugFix mod
+
 ## [v0.2.1] - 2026-11-25
 ### Fixes
 - Fixed repairing of buildings.

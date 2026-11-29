@@ -1,69 +1,5 @@
 $start
 $replace
-						set funposs 1.0
-						if {$at_Mo>0.5} {
-							if {$funlack+$spt_fun_needs>5} {
-								set sparetime_goal "$at_Mo- $at_Mo >(\$funlack-$funlack)"
-								set funposs [hmax 1.0 [expr {$funlack-1.0}]]
-								set take 0
-							} elseif {$at_Mo<0.95} {
-								set sparetime_goal "\$at_Mo- $at_Mo >(0.98-$at_Mo)"
-								set take 1
-							} else {
-								set sparetime_goal "$at_Mo- $at_Mo >(-1)"
-								set take 2
-							}
-						} else {
-$with
-						set funposs 1.0
-						if {$at_Mo>0.5} {
-							if {$funlack+$spt_fun_needs>5} {
-								set sparetime_goal "\$at_Mo- $at_Mo >(\$funlack-$funlack)"
-								set funposs [hmax 1.0 [expr {$funlack-1.0}]]
-								set take 0
-							} elseif {$at_Mo<0.95} {
-								set sparetime_goal "\$at_Mo- $at_Mo >(0.98-$at_Mo)"
-								set take 1
-							} else {
-								set sparetime_goal "\$at_Mo- $at_Mo >(-1)"
-								set take 2
-							}
-						} else {
-$end
-$start
-$replace
-					"fun" {
-						set funposs 1.0
-						if {$funlack+$spt_fun_needs>5} {
-							set sparetime_goal "$at_Mo- $at_Mo >(\$funlack-$funlack)"
-							set funposs [hmax 1.0 [expr {$funlack-1.0}]]
-							set take 4
-						} elseif {$at_Mo<0.95} {
-							set sparetime_goal "\$at_Mo- $at_Mo >(0.98-$at_Mo)"
-							set take 5
-						} else {
-							set sparetime_goal "$at_Mo- $at_Mo >(-1)"
-							set take 6
-						}
-						if {[lindex $sparetime_goal 1]>[get_attrib this atr_Mood]+0.01} {
-$with
-					"fun" {
-						set funposs 1.0
-						if {$funlack+$spt_fun_needs>5} {
-							set sparetime_goal "\$at_Mo- $at_Mo >(\$funlack-$funlack)"
-							set funposs [hmax 1.0 [expr {$funlack-1.0}]]
-							set take 4
-						} elseif {$at_Mo<0.95} {
-							set sparetime_goal "\$at_Mo- $at_Mo >(0.98-$at_Mo)"
-							set take 5
-						} else {
-							set sparetime_goal "\$at_Mo- $at_Mo >(-1)"
-							set take 6
-						}
-						if {[lindex $sparetime_goal 1]>[get_attrib this atr_Mood]+0.01} {
-$end
-$start
-$replace
 			if {$maxstriker>$cstriker} {set work_strike 1} {set work_strike 0}
 		}
 		set civ_state [hmax $civ_state 0.05]
@@ -183,19 +119,6 @@ $replace
 			set moodloss [expr {$civ_state-$funloss_bthquality}]
 			sparetime_talkissue_entry "bth" $moodloss 0
 			set moodloss [expr {$moodfactor*$moodloss}]
-			fincr tll_fl_bthquality $moodloss
-			fincr sumloss $moodloss
-		}
-		if {$civ_state>$funloss_slpquality} {
-			set moodloss [expr {$civ_state-$funloss_slpquality}]
-			sparetime_talkissue_entry "slp" $moodloss 0
-			set moodloss [expr {$moodfactor*$moodloss}]
-			fincr tll_fl_slpquality $moodloss
-			fincr sumloss $moodloss
-		}
-		set funstations 0
-		for {set i 1} {$i<17} {set i [expr {$i<<1}]} {
-			if {$i&$spt_fun_stations} {
 $with
 		global tll_fl_funstations
 		set sumloss 0.0
@@ -254,10 +177,4 @@ $with
 			set moodloss [expr {$civ_state-$funloss_bthquality}]
 			sparetime_talkissue_entry "bth" $moodloss 0
 			set moodloss [expr {$moodfactor*$moodloss}]
-			fincr tll_fl_bthquality $moodloss
-			fincr sumloss $moodloss
-		}
-		set funstations 0
-		for {set i 1} {$i<17} {set i [expr {$i<<1}]} {
-			if {$i&$spt_fun_stations} {
 $end
