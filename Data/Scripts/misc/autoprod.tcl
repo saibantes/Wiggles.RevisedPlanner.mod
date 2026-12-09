@@ -374,8 +374,9 @@ proc poke32 {addr value} {
   poke [expr {$addr+3}] [expr {$value >> 24}]
 }
 # Set the production state to $state and the associated item class to $obj_class.
-proc set_prod_state {objid state {obj_class ""}} {
+proc set_prod_state {objid state {obj_class ""} {fallback_reduce_item ""}} {
     set object_table 0
+    set success 0
     catch {
         if [catch {
             #log "XX: attempting to fetch autoprod_ex_object_table, this might fail on the first attempt"
@@ -406,9 +407,28 @@ proc set_prod_state {objid state {obj_class ""}} {
             if {[peek32 [expr {$component + 0x20}]] == $object} {
                 poke [expr {$component + 0x1c}] $state
                 poke32 [expr {$component + 0x48}] [ClassID $obj_class]
+                set success 1
             }
         }
+    }
+    if {!$success && ($fallback_reduce_item != "") && ![get_prod_switchmode $objid]} {
+        # if that failed, we need at least reduce the item production counter
+        autoprod_reduce_workcount $objid $fallback_reduce_item
     }
     # always return true, because this function is called from the current_worklist
     return true
 }
+
+proc autoprod_reduce_workcount {place item} {
+    if {[string equal -length 2 $item "Bp"]} {
+        set item [string range $item 2 end]
+    }
+    set num [get_prod_slot_cnt $place $item]
+    if {($num > 0) && ($num < 10)} {
+        set_prod_slot_cnt $place $item [expr {$num-1}]
+        #log "reduced work count at [get_objname $place] from $num by 1"
+    }
+    return true
+}
+
+
