@@ -475,7 +475,10 @@ if {[in_class_def]} {
                     tasklist_add this "set ::walkfail_tasks {}"
                 }
                 tasklist_add this "set_prod_state $place $new_state $prod_slot_class"
-                tasklist_add this "if !\[get_energy $place\] \"tasklist_clear this ; set_prod_state $place 0\""
+                if {$type != "invent"} {
+                    # production may require energy, inventing never does
+                    tasklist_add this "if !\[get_energy $place\] \"tasklist_clear this ; set_prod_state $place 0\""
+                }
                 # prod_autobuild and other prod_* procs must not be in current_worklist!
                 # (doesn't work, because they overwrite current_worklist)
                 # prod_autobuild should not be called directly here!
