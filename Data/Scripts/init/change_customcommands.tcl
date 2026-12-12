@@ -70,10 +70,16 @@ proc fix_fenris {} {
 $end
 $start
 $replace
+                    timer_event $fenris0 evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+1]
+                }
+            }
         }
     }
 }
 $with
+                    timer_event $fenris0 evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+1]
+                }
+            }
         }
     }
 }
