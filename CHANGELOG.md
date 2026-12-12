@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Fixes
 - don't reduce item counter by 2 on finished production
 - don't consume energy when inventing (this is consistent with the unmodded game)
+- the console commands (show_happiness etc.) are added only once (with the BugFix mod they were added three times)
+### Compatibility
+- The BugFix mod (v1.6 or newer) is declared as required dependency in the config file: the DigglesModManager (since version 1.4) activates it together with this mod and applies it first. DigglesModManager 1.5 or later warns about an older version.
+- The CommandF9 mod is declared as not fully compatible in the config file: the DigglesModManager (since version 1.4) warns when both mods are activated, because both change the F9 key.
+- Needs DigglesModManager 1.4 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it. Older versions of the DigglesModManager ignore these declarations.
 
 ## [v0.2.1] - 2026-11-25
 ### Fixes
