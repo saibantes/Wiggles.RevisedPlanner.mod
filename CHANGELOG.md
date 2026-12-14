@@ -3,13 +3,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [v0.4.0] - 2026-12-14
 ### Fixes
 - don't reduce item counter by 2 on finished production
 - don't consume energy when inventing (this is consistent with the unmodded game)
 - minor fixes for work-related walking
   - don't walk to the front and then back when continuing work at the same place again
-  - added German and English translations for newsticker when a gnome doesn't find its destination
+  - added German and English translations for newsticker when a gnome doesn't find their destination
   - show said newsticker when a gnome fails to find the path three times (instead of just twice), as was intended
 ### Removed
 - all the debugging console commands (customcommands.tcl)
