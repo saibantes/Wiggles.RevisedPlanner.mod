@@ -1,0 +1,12 @@
+$start
+$replace
+nl "Houten pop"
+
+$with
+nl "Houten pop"
+
+## "is stuck"
+de "findet den Weg nicht"
+en "can't find his way"
+
+$end

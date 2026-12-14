@@ -469,7 +469,7 @@ if {[in_class_def]} {
                 set current_worktask "work"
                 set current_workplace $place
                 set place_pos [get_pos $place]
-                if {[vector_dist $place_pos [get_pos this]] > 2.0} {
+                if {[vector_dist $place_pos [get_pos this]] > 4.0} {
                     tasklist_add this "set ::walkfail_tasks {{log walkfail} {tasklist_clear this}}"
                     tasklist_add this "walk_pos \"[vector_setz $place_pos 14.0]\""
                     tasklist_add this "set ::walkfail_tasks {}"
@@ -504,7 +504,6 @@ if {[in_class_def]} {
                 set     walkfail_tasks {"unset walkfail_tasks"}
                 lappend walkfail_tasks "lappend ::blacklist_items $items"
                 lappend walkfail_tasks "lappend ::blacklist_item_time [gettime]"
-                lappend walkfail_tasks "walkfail"
                 harvest $items
                 lappend current_worklist "set walkfail_tasks {}; expr 1"
                 lappend current_worklist "call_method $place autoprod_stop"
