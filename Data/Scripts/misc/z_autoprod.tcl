@@ -630,9 +630,9 @@ if {[in_class_def]} {
     
     proc handle_pickupfail {item place} {
         #if {[obj_valid $item]} {
-        #    log "X: couldn't pick up [get_objname $item]" 0
+        #    log "X: couldn't pick up [get_objname $item] ($item)" 0
         #} else {
-        #    log "X: coldn't pick up item $item (invalid)"
+        #    log "X: couldn't pick up item $item (invalid)"
         #}
         if {[path this [get_pos this] [get_pos $place]] >= 0} {
             call_method $place autoprod_blacklist $item

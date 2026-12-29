@@ -319,8 +319,9 @@ if {[in_class_def]} {
             global autoprod_items
             while {[llength $need_mat] > 0} {
                 set min_dist 1e37
-                set found_mat_idx 0
+                set found_mat_idx -1
                 foreach item $found_mat {
+                    incr found_mat_idx
                     if {[lsearch $blacklist_items $item] >= 0} {
                         #log "[get_objname $item] is blacklisted" 0
                         continue
@@ -365,7 +366,6 @@ if {[in_class_def]} {
                     } else {
                         #log "ignoring $item"
                     }
-                    incr found_mat_idx
                 }
                 # did we find anything in range?
                 if {$min_dist > 2*200} {

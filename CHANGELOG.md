@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [unreleased]
+### Fixes
+- properly handle production material when some of it is blacklisted
+
 ## [v0.4.0] - 2026-12-14
 ### Fixes
 - don't reduce item counter by 2 on finished production
